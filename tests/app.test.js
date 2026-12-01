@@ -534,3 +534,72 @@ test('Kopie einer Rechnung übernimmt kein eingefrorenes empf und kein Archiv',a
   const n=await ev(()=>freshFromDoc({id:'x',empf:['A'],arch:{hash:'h'},finTs:1,positions:[]}));
   assert.equal(n.empf,undefined);assert.equal(n.arch,undefined);assert.equal(n.finTs,undefined);
 });
+
+/* ---------- 5.9: Logo-Grün, kein § 35a, neue Standard-Leistungen ---------- */
+const lum=h=>{h=h.replace('#','');const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));
+  return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};
+const kontrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);};
+
+test('Akzent ist Logo-Grün in Hell und Dunkel, Schrift darauf gut lesbar',async()=>{
+  for(const [scheme,acc] of [['light','#35ad67'],['dark','#5fd08a']]){
+    const p=await browser.newPage({colorScheme:scheme,viewport:{width:390,height:844}});
+    const errs=[];p.on('pageerror',e=>errs.push(e.message));
+    await p.goto(FILE);await p.waitForFunction(()=>typeof db==='object');
+    const v=await p.evaluate(()=>{const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim().toLowerCase();
+      return {theme:document.documentElement.dataset.theme,acc:g('--accent'),ink:g('--accent-ink'),txt:g('--accent-text'),surf:g('--surface'),
+        btn:getComputedStyle(Object.assign(document.body.appendChild(document.createElement('button')),{className:'btn pri'})).backgroundColor};});
+    await p.close();
+    assert.equal(v.theme,scheme);
+    assert.equal(v.acc,acc);
+    assert.equal(v.btn,acc==='#35ad67'?'rgb(53, 173, 103)':'rgb(95, 208, 138)');
+    assert.ok(kontrast(v.acc,v.ink)>=4.5,`Kontrast Schrift auf Akzent (${scheme}): ${kontrast(v.acc,v.ink).toFixed(2)}`);
+    assert.ok(kontrast(v.txt,v.surf)>=4.5,`Kontrast Akzent-Text auf Karte (${scheme}): ${kontrast(v.txt,v.surf).toFixed(2)}`);
+    assert.deepEqual(errs,[]);
+  }
+});
+
+test('Kein § 35a in Rechnungsansicht, Rechnungs-PDF, Angebots-PDF und Menüs — gespeicherte Felder bleiben',async()=>{
+  const r=await ev(async()=>{
+    const bak=JSON.stringify({c:db.customers,i:db.invoices,o:db.offers,s:db.settings.s35aHinweis});
+    db.settings.s35aHinweis=true;   /* alter Schalter an: darf trotzdem nichts mehr bewirken */
+    db.customers=[{id:'k35',first:'Anna',last:'Meier',street:'Weg 1',zip:'91085',city:'Weisendorf'}];
+    const pos=[{desc:'Heckenschnitt',unit:'Std',qty:3,price:45},{desc:'An- und Abfahrt inkl. Verschleiß und Betriebskosten',unit:'Stk',qty:1,price:40}];
+    db.invoices=[{id:'i35',number:'RE-99035',customerId:'k35',date:'2026-11-18',deliveryDate:'2026-11-18',dueDate:'2026-11-25',klein:true,vat:19,positions:pos,payments:[],draft:false,lohn35a:150}];
+    db.offers=[{id:'o35',number:'AN-99035',customerId:'k35',date:'2026-11-18',dueDate:'2026-12-18',status:'offen',klein:true,vat:19,positions:pos}];
+    viewDoc('invoice','i35');
+    const ansicht=[...document.querySelectorAll('.sheet')].map(s=>s.textContent).join(' ');
+    closeSheets();
+    const Orig=window.jspdf.jsPDF,texte=[];
+    window.jspdf.jsPDF=function(...a){const doc=new Orig(...a),t=doc.text;
+      doc.text=function(x,...rr){texte.push(Array.isArray(x)?x.join(' '):String(x));return t.call(this,x,...rr);};return doc;};
+    let err='';
+    try{await genPdf('invoice','i35','Rechnung');await genPdf('offer','o35','Angebot');}catch(e){err=String(e&&e.message||e);}
+    window.jspdf.jsPDF=Orig;
+    const menues=[];
+    for(const t of ['geld','more','kunden']){go(t);menues.push(document.getElementById('view').textContent);}
+    const lohn=db.invoices[0].lohn35a;
+    const b=JSON.parse(bak);db.customers=b.c;db.invoices=b.i;db.offers=b.o;db.settings.s35aHinweis=b.s;go('start');
+    return {ansicht,pdf:texte.join(' '),pdfLen:texte.length,err,menues:menues.join(' '),lohn};
+  });
+  assert.equal(r.err,'');
+  assert.ok(r.pdfLen>0);
+  for(const t of [r.ansicht,r.pdf,r.menues]){
+    assert.doesNotMatch(t,/§\s*35\s*a|35a EStG|Steuerermäßigung|Kunde spart|Arbeitskosten/i);
+  }
+  assert.equal(r.lohn,150);
+});
+
+test('Standard-Leistungen: Anfahrt 40 €, Entsorgung 25 € je m³, kein Winterdienst',async()=>{
+  const r=await ev(()=>({seed:SEED_ITEMS,anf:PREIS_DEF.anfahrt,html:document.documentElement.outerHTML}));
+  const a=r.seed.find(i=>/abfahrt/i.test(i.name)),e=r.seed.find(i=>/entsorgung/i.test(i.name)&&!/besorgung/i.test(i.name));
+  assert.deepEqual(a,{name:'An- und Abfahrt inkl. Verschleiß und Betriebskosten',unit:'Stk',price:40});
+  assert.deepEqual(e,{name:'Entsorgung und Abtransport Grüngut',unit:'m³',price:25});
+  assert.ok(!r.seed.some(i=>/Entsorgungskosten|Besorgungsfahrt.*Abfahrt|Abfahrt.*Besorgung/.test(i.name)));
+  assert.equal(r.anf,40);
+  assert.doesNotMatch(r.html,/winterdienst/i);
+});
+
+test('Entsorgung in m³ zählt als eine Deponiefahrt, Stück weiter je Stück',async()=>{
+  const r=await ev(()=>[entsFahrten({unit:'m³'},2.5),entsFahrten({unit:'m3'},3),entsFahrten({unit:'Stk'},2),entsFahrten({unit:'Pauschal'},1)]);
+  assert.deepEqual(r,[1,1,2,1]);
+});
