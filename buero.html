@@ -802,17 +802,17 @@ mark{background:var(--clay-bg);color:inherit;border-radius:3px;padding:0 1px}
 
 /* =====================================================================
    Stil "Carbon & Ember" — wie die Trainings-App Flo Compete
-   Carbon-Grau als Bühne, Glut-Orange als einziger Akzent,
+   Carbon-Grau als Bühne, Logo-Grün als einziger Akzent (seit 5.9.0),
    Grün/Rot/Blau nur für Bedeutung (bezahlt, fällig, Info).
    ===================================================================== */
 :root,:root[data-theme="dark"]{
   --bg:#0a0b0e; --surface:#13151b; --surface2:#1b1e26; --line:#282c36; --line-h:#353a46;
   --txt:#f2f0ea; --mut:#9aa1ad; --dim:#868d99;
-  --accent:#ff8a2a; --accent-ink:#1a0d02; --accent-text:#ffa352; --accent-bg:rgba(255,138,42,.16);
+  --accent:#5fd08a; --accent-ink:#0F1A14; --accent-text:#6fd894; --accent-bg:rgba(95,208,138,.15);
   --moss:#5fd08f; --moss-d:#2f8a57; --clay:#ffa352; --red:#ff5f6d; --blue:#6bb3e0; --violet:#c08ae8; --teal:#3ccbb3;
   --glow:transparent; --hdr-fade:rgba(10,11,14,.9); --card-a:#13151b; --card-b:#13151b;
   --input:#1b1e26; --input-f:#1f232c; --tabbar:#13151b; --on-acc:#1a0d02;
-  --acc-a:#ff8a2a; --acc-b:#ff8a2a; --acc-glow:rgba(255,138,42,.28); --dan-line:#4a2a2e;
+  --acc-a:#5fd08a; --acc-b:#35ad67; --acc-glow:rgba(95,208,138,.28); --dan-line:#4a2a2e;
   --moss-bg:rgba(95,208,143,.13); --blue-bg:rgba(107,179,224,.14); --red-bg:rgba(255,95,109,.13); --clay-bg:rgba(255,138,42,.16);
   --n-bg:rgba(154,161,173,.1); --n-bg2:rgba(154,161,173,.08); --violet-bg:rgba(192,138,232,.14);
   --warn-bg:rgba(255,138,42,.1); --warn-line:rgba(255,138,42,.35); --warn-txt:#ffc08a;
@@ -827,11 +827,11 @@ mark{background:var(--clay-bg);color:inherit;border-radius:3px;padding:0 1px}
 :root[data-theme="light"]{
   --bg:#eceef2; --surface:#ffffff; --surface2:#f3f4f7; --line:#d8dce3; --line-h:#c3c8d1;
   --txt:#121419; --mut:#5d6470; --dim:#6b727e;
-  --accent:#ec7b17; --accent-ink:#1a0d02; --accent-text:#b4540a; --accent-bg:rgba(236,123,23,.14);
+  --accent:#35ad67; --accent-ink:#0F1A14; --accent-text:#1f7a45; --accent-bg:rgba(53,173,103,.14);
   --moss:#1f8a4c; --moss-d:#1f8a4c; --clay:#b4540a; --red:#cf2f41; --blue:#2f79a8; --violet:#7d4fc0; --teal:#0f8577;
   --glow:transparent; --hdr-fade:rgba(236,238,242,.9); --card-a:#ffffff; --card-b:#ffffff;
   --input:#f3f4f7; --input-f:#ffffff; --tabbar:#ffffff; --on-acc:#1a0d02;
-  --acc-a:#ec7b17; --acc-b:#ec7b17; --acc-glow:rgba(236,123,23,.22); --dan-line:#efc2c7;
+  --acc-a:#5fd08a; --acc-b:#35ad67; --acc-glow:rgba(53,173,103,.22); --dan-line:#efc2c7;
   --moss-bg:rgba(31,138,76,.11); --blue-bg:rgba(47,121,168,.11); --red-bg:rgba(207,47,65,.1); --clay-bg:rgba(236,123,23,.14);
   --n-bg:rgba(93,100,112,.1); --n-bg2:rgba(93,100,112,.08); --violet-bg:rgba(125,79,192,.11);
   --warn-bg:rgba(236,123,23,.09); --warn-line:rgba(236,123,23,.35); --warn-txt:#7a3a05;
@@ -871,7 +871,7 @@ input,select,textarea{border-radius:8px}
 .btn.sm.pri{font-size:15px;min-height:0;padding:5px 10px}
 .btn.ib{text-transform:none;border-radius:9px;background:var(--surface)}
 .btn.dan{color:var(--red)}
-.fab{background:var(--accent);color:var(--accent-ink);border-radius:16px;box-shadow:0 0 0 1px rgba(255,138,42,.35),0 10px 30px rgba(255,138,42,.28)}
+.fab{background:var(--accent);color:var(--accent-ink);border-radius:16px;box-shadow:0 0 0 1px rgba(53,173,103,.35),0 10px 30px rgba(53,173,103,.28)}
 
 /* Auswahl: dunkel/hell invertiert wie in der Trainings-App */
 .seg{background:none;padding:0;gap:6px}
@@ -940,7 +940,7 @@ mark{background:var(--accent-bg)}
 
 /* ---------- Stoppuhr ---------- */
 #timerbar{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:48;display:flex;align-items:center;gap:12px;
-  background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:8px 10px 8px 14px;box-shadow:0 0 0 1px rgba(255,138,42,.25),0 10px 30px rgba(0,0,0,.35);max-width:640px;margin:0 auto}
+  background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:8px 10px 8px 14px;box-shadow:0 0 0 1px rgba(53,173,103,.25),0 10px 30px rgba(0,0,0,.35);max-width:640px;margin:0 auto}
 #timerbar .g{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;cursor:pointer}
 #timerbar .g span{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-t{font-family:var(--display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent-text)}
@@ -1236,25 +1236,25 @@ input[type=date],input[type=time]{min-width:0;width:100%}
 :root,:root[data-theme="light"]{
   --bg:#FAF8F3; --surface:#FFFFFF; --surface2:#F3EFE6; --line:#E4E0D5; --line-h:#D5D0C3;
   --txt:#2B2F2C; --mut:#5E665F; --dim:#6F766F;
-  --accent:#2F5D3A; --accent-ink:#FFFFFF; --accent-text:#2F5D3A; --accent-bg:#E3EBDD;
-  --grad:#2F5D3A; --moss:#2E7D4F; --moss-d:#2F5D3A; --clay:#8A5212; --red:#B23A2E; --blue:#2E5A86;
+  --accent:#35ad67; --accent-ink:#0F1A14; --accent-text:#1f7a45; --accent-bg:#E2F4E9;
+  --grad:#35ad67; --moss:#2E7D4F; --moss-d:#2F5D3A; --clay:#8A5212; --red:#B23A2E; --blue:#2E5A86;
   --hdr-fade:rgba(250,248,243,.92); --card-a:#FFFFFF; --card-b:#FFFFFF;
-  --input:#FBFAF6; --input-f:#FFFFFF; --tabbar:rgba(255,255,255,.97); --on-acc:#FFFFFF;
-  --acc-a:#2F5D3A; --acc-b:#2F5D3A; --acc-glow:transparent;
+  --input:#FBFAF6; --input-f:#FFFFFF; --tabbar:rgba(255,255,255,.97); --on-acc:#0F1A14;
+  --acc-a:#5fd08a; --acc-b:#35ad67; --acc-glow:transparent;
   --moss-bg:#E0F0E5; --blue-bg:#E1EAF3; --red-bg:#F8E3DF; --clay-bg:#F6EAD9;
   --warn-bg:#F6EAD9; --warn-line:#E8CFA8; --warn-txt:#6E4508; --info-bg:#E1EAF3; --info-line:#BCD0E3; --info-txt:#1E4468;
-  --grid:#EAE5DA; --chart-a:#2F5D3A; --chart-b:#C9A46A; --shadow:0 0 0 transparent;
+  --grid:#EAE5DA; --chart-a:#35ad67; --chart-b:#C9A46A; --shadow:0 0 0 transparent;
   --forest:#1F3D2B; --forest-ink:#F4F1E8; --forest-mut:#C9D6C3; --sage:#A8BBA0; --beige:#EFE9DD;
 }
 :root[data-theme="dark"]{
   --bg:#0F1A14; --surface:#1A2A20; --surface2:#203328; --line:#2A3F31; --line-h:#35503D;
   --txt:#E8ECE6; --mut:#A9B8A6; --dim:#93A291;
-  --accent:#8BC273; --accent-ink:#0F1A14; --accent-text:#9CCB86; --accent-bg:rgba(139,194,115,.15);
-  --grad:#8BC273; --moss:#7FCB8F; --moss-d:#8BC273; --clay:#E9A65F; --red:#F08A7E; --blue:#8DB8E0;
+  --accent:#5fd08a; --accent-ink:#0F1A14; --accent-text:#6fd894; --accent-bg:rgba(95,208,138,.15);
+  --grad:#5fd08a; --moss:#7FCB8F; --moss-d:#8BC273; --clay:#E9A65F; --red:#F08A7E; --blue:#8DB8E0;
   --hdr-fade:rgba(15,26,20,.92); --card-a:#1A2A20; --card-b:#1A2A20;
   --input:#14231A; --input-f:#1A2A20; --tabbar:rgba(20,34,25,.97); --on-acc:#0F1A14;
-  --acc-a:#8BC273; --acc-b:#8BC273; --acc-glow:transparent;
-  --grid:#24372B; --chart-a:#8BC273; --chart-b:#E9A65F; --shadow:0 0 0 transparent;
+  --acc-a:#5fd08a; --acc-b:#35ad67; --acc-glow:transparent;
+  --grid:#24372B; --chart-a:#5fd08a; --chart-b:#E9A65F; --shadow:0 0 0 transparent;
   --forest:#16271D; --forest-ink:#E8ECE6; --forest-mut:#A9B8A6; --sage:#5C7A5A; --beige:#203328;
 }
 .card,.kpi,.tile{border-radius:16px}
@@ -1275,6 +1275,7 @@ header.top .btn.ib .ic{stroke:currentColor}
 .kz .l{font-size:12.5px;font-weight:600;color:var(--mut)}
 .kz .v{font-size:23px;font-weight:800;letter-spacing:-.01em;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kz .s{font-size:12.5px;font-weight:600;color:var(--mut)}
+:root[data-theme] .calday.today .calnum{color:var(--accent-ink)}
 .kz .s.gut{color:var(--moss)} .kz .s.schlecht{color:var(--red)} .kz .s.hinweis{color:var(--clay)}
 
 /* Untere Leiste: Plus in der Mitte */
@@ -1307,14 +1308,14 @@ header.top .btn.ib .ic{stroke:currentColor}
 html[data-theme="dark"] .kzband{background:linear-gradient(180deg,#16271D 0,#16271D 58%,transparent 58%)}
 .n57{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0 6px;display:flex;flex-direction:column;gap:12px}
 .n57 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.n57 .k{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--accent);text-transform:uppercase}
+.n57 .k{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--accent-text);text-transform:uppercase}
 .n57 .w{font-size:13px;font-weight:600;color:var(--mut)}
 .n57 .t{font-size:19px;font-weight:700;line-height:1.25;cursor:pointer;color:var(--txt)}
 .n57 .a{font-size:14px;color:var(--mut);margin-top:2px}
 .n57 .bt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .n57 .bt .btn{min-height:48px;font-size:15px}
 .n57 .mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:-2px}
-.n57 .mini button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent);padding:4px 0}
+.n57 .mini button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent-text);padding:4px 0}
 .n57 .mini button[disabled]{opacity:.4;cursor:default}
 .n57 .st{font-size:12.5px;color:var(--mut)}
 .reband{background:var(--forest);color:#F4F1E8;border-radius:16px;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
@@ -1405,14 +1406,14 @@ const DEFAULT={
  customers:[],items:[],invoices:[],offers:[],expenses:[],assets:[],times:[],iab:[],fahrten:[],jobs:[],recurring:[],aufgaben:[]
 };
 const SEED_ITEMS=[
- {name:'An- und Abfahrt inkl. Verschleiß und Betriebskosten',unit:'Pauschal',price:55},
+ {name:'An- und Abfahrt inkl. Verschleiß und Betriebskosten',unit:'Stk',price:40}, /* über 10 km bis 60 € — Preis in der Position anpassen */
  {name:'Besorgungsfahrt (Material, Entsorgung)',unit:'Pauschal',price:30},
  {name:'Arbeitsstunde Gartenpflege',unit:'Std',price:45},
  {name:'Rasen mähen inkl. Abtransport',unit:'Std',price:45},
  {name:'Heckenschnitt',unit:'lfm',price:12},
  {name:'Rindenmulch 3m3',unit:'Stk',price:278},
  {name:'Ausbringen Rindenmulch',unit:'Std',price:45},
- {name:'Entsorgungskosten',unit:'Stk',price:40},
+ {name:'Entsorgung und Abtransport Grüngut',unit:'m³',price:25}, /* Arbeitszeit eingerechnet, Deponiegebühr nicht extra auf der Rechnung */
  {name:'Vertikutieren',unit:'m²',price:1.2}
 ];
 const CATS=['Material & Pflanzen','Fahrzeug & Sprit','Werkzeug & Maschinen','Entsorgung','Versicherung & Beiträge','Büro & Software','Werbung & Marketing','Arbeitskleidung','Fahrtkosten (km)','Fremdleistung','Sonstiges'];
@@ -2102,7 +2103,7 @@ function vFahrten(){
   return `<div class="card">
     <div class="row between"><span class="lbl">Gefahrene km ${y}</span><span class="hint">${db.fahrten.filter(f=>f.date.slice(0,4)==String(y)).length} Fahrten</span></div>
     <div class="big mono">${nf.format(kmY)} km</div>
-    <div class="hint">Fahrten zu Kunden werden bei „An-/Abfahrt“-Positionen automatisch aus der Rechnung übernommen, Entsorgungsfahrten bei „Entsorgungskosten“-Positionen zur ${esc(db.settings.fahrtenbuch?.deponieName||'Mülldeponie')}. Alles andere — auch zurückliegende Jahre — holst du über „Fahrten nachtragen“ herein.</div>
+    <div class="hint">Fahrten zu Kunden werden bei „An-/Abfahrt“-Positionen automatisch aus der Rechnung übernommen, Entsorgungsfahrten bei Entsorgungs-Positionen zur ${esc(db.settings.fahrtenbuch?.deponieName||'Mülldeponie')}. Alles andere — auch zurückliegende Jahre — holst du über „Fahrten nachtragen“ herein.</div>
     <button class="btn pri full" style="margin-top:10px" onclick="openFahrtNachtrag()">Fahrten nachtragen …</button>
     ${(()=>{const o=db.fahrten.filter(f=>f.date.slice(0,4)==String(y)&&!isBookedFahrt(f)&&(+f.km||0)>0);
       return o.length?`<button class="btn full" style="margin-top:8px" onclick="bookYear(${y})">${o.length} offene Fahrt(en) ${y} verbuchen (${eur(sum(o,f=>+f.km||0)*0.3)})</button>`:'';})()}
@@ -2194,6 +2195,8 @@ function rebuildAllFahrten(){
    Trägt rückwirkend Fahrten aus Rechnungen UND erledigten Aufträgen nach —
    auch für zurückliegende Jahre. Doppelte Einträge werden verhindert:
    je Beleg nur einmal, je Kunde und Tag nur eine Kundenfahrt. */
+/* 5.9.0: Entsorgung wird in m³ berechnet — 2,5 m³ sind eine Deponiefahrt, nicht 2,5 */
+const entsFahrten=(p,q)=>/m³|m3|cbm|kg|\bt\b|tonne/i.test(p&&p.unit||'')?1:q;
 const isDepFahrt=f=>!!f.deponie||/entsorgungsfahrt/i.test(f.anlass||'');
 let ntJahr='alle',ntEl=null,ntVorlauf=7;
 const ntOpt={pos:true,pausch:true,ents:true,jobs:true,alt:false};
@@ -2256,7 +2259,7 @@ function ntKandidaten(){
       (d.positions||[]).forEach(p=>{
         const t=(p.desc||'').toLowerCase(),q=+p.qty||0; if(!q)return;
         if(t.includes('abfahrt')||t.includes('anfahrt'))anAb+=q;
-        if(t.includes('entsorgung'))ents+=q;});
+        if(t.includes('entsorgung'))ents+=entsFahrten(p,q);});
       if(anAb>0&&ntOpt.pos)
         add({id:uid(),date:d.date,invoiceId:d.id,customerId:c.id,auto:true,von,nach:ziel,
           anlass:`Auftrag ${d.number} – ${c.name}`+(hasObj(c)?' (Objekt)':''),
@@ -3221,7 +3224,7 @@ function autoFahrtenForInvoice(d){
     const t=(p.desc||'').toLowerCase(),q=+p.qty||0;
     if(!q)return;
     if(t.includes('abfahrt')||t.includes('anfahrt'))anAb+=q;
-    if(t.includes('entsorgung'))ents+=q;
+    if(t.includes('entsorgung'))ents+=entsFahrten(p,q);
   });
   if(anAb>0&&!hatKunde){
     const kmRT=+c.kmRoundtrip||0;
@@ -4028,7 +4031,7 @@ function editSettings(){
       <label class="f" style="flex:1;margin-bottom:0"><span>Strecke Hin + Rück zur Deponie (km)</span>
         <input id="fb_deponieKm" type="number" step="0.1" inputmode="decimal" value="${esc(String(s.fahrtenbuch?.deponieKm??16))}"></label>
       <button class="btn sm" id="fb_kmcalc" type="button" style="margin-bottom:2px">Berechnen</button></div>
-    <div class="hint" id="fb_kminfo">Immer ab ${esc(adrText(c))} zur Deponie und zurück. Wird verwendet, wenn eine Rechnung eine „Entsorgungskosten“-Position enthält — pro Stück wird diese Strecke im Fahrtenbuch dokumentiert.</div>
+    <div class="hint" id="fb_kminfo">Immer ab ${esc(adrText(c))} zur Deponie und zurück. Wird verwendet, wenn eine Rechnung eine Entsorgungs-Position enthält — je Position in m³ eine Fahrt (bei Stück je Stück).</div>
   </div>
   <button class="btn pri full" id="s_save">Sichern</button>`);
   el.querySelector('#fb_kmcalc').onclick=async()=>{
@@ -7996,7 +7999,7 @@ window.addEventListener('online',()=>wxLoad());
    Pflegepläne, Fahrtenbuch mit Kilometerstand, §35a, Unterschrift,
    Bewertungen, Kontoauszug-Abgleich, automatische Sicherung.
    ===================================================================== */
-const APP_VERSION5='5.8.0';
+const APP_VERSION5='5.9.0';
 ['pflegeplaene','logbuch','fahrzeuge'].forEach(k=>{if(!COLLS.includes(k))COLLS.push(k);});
 const pPlaene=()=>{db.pflegeplaene=db.pflegeplaene||[];return db.pflegeplaene;};
 
@@ -8383,7 +8386,6 @@ function vGeld(){
     ${row('acc',IP.doc,'Excel für die Steuer',`Alle Einnahmen und Ausgaben ${y}`,`exportXLSX(${y})`)}
     ${row('acc',IP.doc,'Jahresordner als PDF',`Belege, Fahrten, AfA ${y}`,`exportJahresordnerPDF(${y})`)}
     ${row('',IP.doc,'EÜR-Liste als CSV','',`exportCSV(${y})`)}
-    ${row('ok',IP.shield,'§ 35a-Bescheinigungen',`Für Privatkunden ${y}: Arbeitskosten zum Absetzen`,`s35aJahr(${y})`)}
   </div>
   <div class="mgrp">Abgleichen & planen</div>
   <div class="v5list">
@@ -8427,7 +8429,6 @@ function vMehr(){
     ${r('ok','box','Anlagen & AfA',`${db.assets.length} Anlagegüter`,'openAssets()')}
     ${r('ok','piggy','Investitionsabzug','§ 7g EStG','openIAB()')}
     ${r('ok','check','Jahresend-Checkliste','Vor dem 31.12.','openChecklist()')}
-    ${r('ok',IP.shield,'§ 35a-Bescheinigungen','Für Privatkunden','s35aJahr(new Date().getFullYear())')}
     ${r('ok','repeat','Wiederkehrendes','Verträge und Abos','openRecurring()',rf||'')}
   </div>
   <div class="mgrp">Daten & Sicherung</div>
@@ -8450,7 +8451,6 @@ function vMehr(){
     ${r('','mail','E-Mail-Vorlagen','Rechnung, Angebot, Mahnung','editMail()')}
     ${r('','doc','E-Rechnung',{firmen:'ZUGFeRD für Firmenkunden',immer:'ZUGFeRD in jedem PDF',nie:'aus'}[einv().mode],'openEinv()')}
     ${r('',IP.star,'Google-Bewertungen',db.settings.reviewUrl?'Link hinterlegt':'Link hinterlegen','bewertungSetup()')}
-    ${r('',IP.shield,'§ 35a-Hinweis auf Rechnungen',db.settings.s35aHinweis===true?'an für Privatkunden':'aus','s35aSetup()')}
     ${r('','phoneapp','Als App installieren','Icon auf dem Homescreen','installApp()')}
   </div>
   <div class="foot5">Garten Flo · Büro ${APP_VERSION5} · Alle Daten liegen auf diesem Gerät (${pct} % Speicher belegt).<br>Rechnungen und Belege 8 Jahre, Bücher und Jahresabschlüsse 10 Jahre aufbewahren.</div>`;
@@ -9379,15 +9379,7 @@ function s35aText(d){
   const l=lohn35a(d);if(!(l>0))return '';
   return `Steuerermäßigung nach § 35a EStG: Im Rechnungsbetrag sind Arbeits-, Fahrt- und Maschinenkosten von ${eur(l)} enthalten${l<totals(d).gross-0.005?' (Material nicht begünstigt)':''}. 20 % davon (${eur(l*0.2)}) können Sie in Ihrer Einkommensteuererklärung geltend machen, wenn Sie per Überweisung bezahlen.`;
 }
-const _genPdf5=genPdf;
-genPdf=async function(type,id,kind){
-  const d=type==='invoice'?db.invoices.find(x=>x.id===id):null;
-  const use=d&&db.settings.s35aHinweis===true&&isPrivat(cust(d.customerId))&&!d.stornoVon&&(!kind||kind==='Rechnung'||/rechnung/i.test(kind));
-  const txt=use?s35aText(d):'';
-  if(!txt)return _genPdf5(type,id,kind);
-  const old=d.note;d.note=(old?old+'\n\n':'')+txt;
-  try{return await _genPdf5(type,id,kind);}finally{d.note=old;}
-};
+/* seit 5.9.0: kein § 35a-Hinweis mehr auf Rechnungs-PDFs (Wunsch des Inhabers) */
 function s35aSetup(){
   const el=sheet('§ 35a auf Rechnungen',`<div class="card">
     <label class="row" style="gap:10px"><input type="checkbox" id="s35_on" style="width:auto" ${db.settings.s35aHinweis===true?'checked':''}> Steuerhinweis auf Rechnungen an Privatkunden drucken</label>
@@ -9451,21 +9443,7 @@ async function s35aPdf(y,cid){
   yy+=30;doc.text(`${co.owner||co.name}`,20,yy);doc.setFontSize(8);doc.setTextColor(110);doc.text(co.name,20,yy+4.5);
   await shareOrDownload(doc.output('blob'),`35a_${y}_${custName(c).replace(/[^\wäöüÄÖÜß]/g,'_')}.pdf`,'application/pdf');
 }
-/* In der Rechnungsansicht: § 35a-Zeile mit Ändern-Knopf */
-const _viewDoc5=viewDoc;
-viewDoc=function(type,id){
-  const r=_viewDoc5(type,id);
-  try{const d=type==='invoice'&&db.invoices.find(x=>x.id===id);
-    if(d&&isPrivat(cust(d.customerId))){
-      const sh=[...document.querySelectorAll('.sheet')].pop(),b=sh&&sh.querySelector('.body');
-      if(b){const div=document.createElement('div');div.className='card';div.style.cssText='--stripe:var(--moss)';
-        div.innerHTML=`<div class="row between"><span class="lbl">§ 35a Arbeitskosten</span><button class="btn sm" onclick="s35aSet('${id}')">Ändern</button></div>
-          <div class="row between" style="margin-top:4px"><b class="mono">${eur(lohn35a(d))}</b><span class="hint">Kunde spart ${eur(lohn35a(d)*0.2)} Steuern</span></div>
-          <div class="hint">${d.lohn35a!=null?'von Hand gesetzt':'automatisch aus den Positionen'} · für die Jahresbescheinigung${db.settings.s35aHinweis===true?' und auf dem PDF':''}</div>`;
-        const first=b.querySelector('.card');if(first&&first.nextSibling)b.insertBefore(div,first.nextSibling);else b.appendChild(div);}}
-  }catch(e){console.warn(e);}
-  return r;
-};
+/* seit 5.9.0: keine § 35a-Karte mehr in der Rechnungsansicht. Gespeicherte Felder (lohn35a, s35aHinweis) bleiben unangetastet. */
 
 /* =====================================================================
    KONTOAUSZUG ABGLEICHEN (CSV aus dem Online-Banking)
@@ -9578,7 +9556,6 @@ drawAkte=function(el){
   const body=el.querySelector('#aktebody');if(!body)return;
   const g=gartenOf(c),pl=pPlaene().filter(p=>p.customerId===c.id),y=new Date().getFullYear();
   const m=new Date().getMonth()+1,jetzt=pflegeTasks(m).filter(t=>g.includes(t.k)&&pflegeStatus(c,t,y).s==='offen');
-  const s35=isPrivat(c)?s35aDaten(y).find(x=>x.c.id===c.id):null;
   const div=document.createElement('div');
   div.innerHTML=`<div class="card" style="--stripe:var(--accent)">
       <div class="row between"><span class="lbl">Garten</span><span class="row" style="gap:6px"><button class="btn sm" onclick="schnellAngebot('${c.id}')">Angebot</button><button class="btn sm" onclick="gartenEdit('${c.id}',()=>drawAkte())">Bearbeiten</button></span></div>
@@ -9590,8 +9567,6 @@ drawAkte=function(el){
     <div class="card"><div class="row between"><span class="lbl">Pflegepläne</span><button class="btn sm" onclick="planEdit(null,'${c.id}')">+ Plan</button></div>
       ${pl.length?pl.map(p=>`<div class="item" onclick="planEdit('${p.id}')"><div class="g"><div class="nm">${esc(p.titel)}</div><div class="mt">${esc(PL_IV[p.iv]||'')} · ${p.vonM?MKURZ[p.vonM-1]+'–'+MKURZ[p.bisM-1]:'ganzjährig'}${p.aktiv===false?' · pausiert':''}</div></div><div class="amt mono">${+p.preis?eur(p.preis):''}</div></div>`).join('')
         :'<div class="hint" style="margin-top:4px">Zum Beispiel Rasen mähen alle zwei Wochen von April bis Oktober. Die Termine legt die App selbst an.</div>'}</div>
-    ${s35&&sum(s35.L,z=>z.l)>0?`<div class="card"><div class="row between"><span class="lbl">§ 35a ${y}</span><button class="btn sm" onclick="s35aPdf(${y},'${c.id}')">Bescheinigung</button></div>
-      <div class="hint" style="margin-top:4px">Arbeitskosten ${eur(sum(s35.L,z=>z.l))} · Steuerersparnis für den Kunden ${eur(sum(s35.L,z=>z.l)*0.2)}</div></div>`:''}
     ${db.jobs.some(j=>j.customerId===c.id&&j.sig)?`<div class="card"><div class="lbl">Abnahmen</div>${db.jobs.filter(j=>j.customerId===c.id&&j.sig).sort((a,b)=>a.date<b.date?1:-1).slice(0,3).map(j=>`<div class="item" style="cursor:default"><img src="${j.sig.img}" alt="Unterschrift" style="height:34px;border-radius:6px;background:#fff;border:1px solid var(--line)"><div class="g"><div class="nm">${esc(jobName(j))}</div><div class="mt">${dDE(j.date)}${j.sig.name?' · '+esc(j.sig.name):''}</div></div></div>`).join('')}</div>`:''}`;
   const anchor=body.querySelector('.stat3');
   if(anchor&&anchor.nextSibling)[...div.children].reverse().forEach(n=>anchor.parentNode.insertBefore(n,anchor.nextSibling));
@@ -9759,7 +9734,7 @@ jobDone=function(id){
    SCHNELL-ANGEBOT AUS DEN GARTENMASSEN
    Rasenfläche und Heckenlänge aus dem Gartenprofil × deine Preise.
    ===================================================================== */
-const PREIS_DEF={maehen:0.12,maehenMin:35,vertik:0.45,dueng:0.15,hecke:5,heckeEnts:1.2,laub:0.06,anfahrt:55};
+const PREIS_DEF={maehen:0.12,maehenMin:35,vertik:0.45,dueng:0.15,hecke:5,heckeEnts:1.2,laub:0.06,anfahrt:40};
 const preise=()=>Object.assign({},PREIS_DEF,db.settings.preise5||{});
 const HOEHE={1:['bis 1,5 m',1],1.4:['1,5 bis 2,5 m',1.4],1.9:['über 2,5 m (mit Gerüst/Leiter)',1.9]};
 function schnellAngebot(cid){
@@ -10559,11 +10534,11 @@ v5Init=function(){
 
 /* ---------- 5.1: Standard-Anfahrt in neuen Rechnungen und Angeboten ----------
    Florian berechnet fast immer „An- und Abfahrt inkl. Verschleiß und
-   Betriebskosten“ (55 €). Besorgungsfahrt nur bei Bedarf aus dem Katalog.
+   Betriebskosten“ (seit 5.9.0: 40 €, über 10 km bis 60 €). Besorgungsfahrt nur bei Bedarf aus dem Katalog.
    Fahrtkosten zählen bei § 35a als Arbeitskosten (ARB_RX „fahrt“). */
 const ANFAHRT_TXT='An- und Abfahrt inkl. Verschleiß und Betriebskosten';
 const istAnfahrt=p=>/an-?\s*(und\s*)?abfahrt|anfahrt/i.test(p&&(p.desc||p.name)||'');
-function anfahrtItem(){return db.items.find(i=>istAnfahrt(i))||{name:ANFAHRT_TXT,unit:'Pauschal',price:preise().anfahrt||55};}
+function anfahrtItem(){return db.items.find(i=>istAnfahrt(i))||{name:ANFAHRT_TXT,unit:'Stk',price:preise().anfahrt||40};}
 function anfahrtPos(){const i=anfahrtItem();return {desc:i.name,qty:1,unit:i.unit||'Pauschal',price:+i.price||0,comment:'',_auto:true};}
 const _editDoc51b=editDoc;
 editDoc=function(type,id){
@@ -10589,8 +10564,8 @@ saveDoc=function(draft){try{(cur&&cur.positions||[]).forEach(p=>delete p._auto);
 function katalog51(){
   if(db.settings.kat51)return;
   const alt=db.items.find(i=>/abfahrt.*besorgung|besorgung.*abfahrt/i.test(i.name||''));
-  if(alt){alt.name=ANFAHRT_TXT;alt.unit='Pauschal';alt.price=55;}
-  else if(!db.items.some(istAnfahrt))db.items.unshift({id:uid(),name:ANFAHRT_TXT,unit:'Pauschal',price:55});
+  if(alt){alt.name=ANFAHRT_TXT;alt.unit='Stk';alt.price=40;}
+  else if(!db.items.some(istAnfahrt))db.items.unshift({id:uid(),name:ANFAHRT_TXT,unit:'Stk',price:40});
   if(!db.items.some(i=>/besorgung/i.test(i.name||'')))db.items.push({id:uid(),name:'Besorgungsfahrt (Material, Entsorgung)',unit:'Pauschal',price:30});
   /* Anfahrt nach vorn, damit sie im Katalog oben steht */
   const k=db.items.findIndex(istAnfahrt);if(k>0)db.items.unshift(db.items.splice(k,1)[0]);
@@ -10922,7 +10897,7 @@ function jobKette(j){
 }
 function ketteHtml(s){
   return `<div class="kette" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${s.map(([n,ok,f])=>
-    `<span style="font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;${f==='red'?'background:var(--red);color:#fff':ok?'background:var(--accent);color:var(--bg)':'background:var(--line);color:var(--dim)'}">${ok&&f!=='red'?'✓ ':''}${n}</span>`).join('')}</div>`;
+    `<span style="font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;${f==='red'?'background:var(--red);color:#fff':ok?'background:var(--accent);color:var(--accent-ink)':'background:var(--line);color:var(--dim)'}">${ok&&f!=='red'?'✓ ':''}${n}</span>`).join('')}</div>`;
 }
 /* Stunden aus Angebotspositionen als geplante Dauer */
 function offStunden(o){
